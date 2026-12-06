@@ -160,7 +160,13 @@ return {
                     Shine = {
                         Class = "UIImage",
 						Callback = function(self)
-							print("this guy is:",self.Name); self.Image.Series = self.Image.Series
+							print("this guy is:",self.Name)
+							self.Image.Height = 64
+							self.Image.Width = 64
+							self.Image.Fill = Enums.GradientImageFill.Radial --accepts radial
+							self.Imageg.FillFrom = Vector2.New(0,0)
+							self.Image.FillTo = Vector2.New(0,1)
+							self.Image.Series = Color.New(1,0,1,1) --ColorSeries.New(Color.New(1,1,1,1), Color.New(0,1,0,1))
 						end,
                         Properties = {
                             SizeRelative = Vector2.New(1, 1),
@@ -168,16 +174,7 @@ return {
                             PositionRelative = Vector2.New(1, 0),
                             PivotPoint = Vector2.New(1, 0),
                             IgnoreMouse = true,
-                            Image = (function()
-                                local g = GradientImageAsset.New()
-                                g.Height = 64
-                                g.Width = 64
-                                g.Fill = Enums.GradientImageFill.Linear
-                                g.FillFrom = Vector2.New(0,0)
-                                g.FillTo = Vector2.New(1,1)
-								g.Series = ColorSeries.New(Color.New(1,1,1,1), Color.New(0,1,0,1))
-                                return g
-                            end)(),
+                            Image = GradientImageAsset.New(),
                         }
                     }
                 }
