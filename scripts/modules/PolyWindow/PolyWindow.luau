@@ -427,10 +427,11 @@ function module.new(themeName)
 	-- @return table: tween object
 	function self:spring(a, b, c, d)
 		local inst, sinfo, props, call = a, b, c, d
-		if typeof(a) == "table" and a.duration then
+		if typeof(a) == "table" and a.duration then --a is propTable
 			inst, sinfo, props, call = self.instance, a, b, c
 		end
-		if typeof(inst) == "table" and inst.instance then inst = inst.instance end
+		if typeof(inst) == "table" and inst.instance then inst = inst.instance end --another window got passed
+		if inst == nil then Debug.warn("spring", "springInfo is nil, does it actually exist?") end
 		local tween = settings.spring.tween(inst, sinfo, props)
 		if call then
 			local key = next(props)
@@ -549,8 +550,8 @@ function module.new(themeName)
 	function self:minimize(skipAnim)
 		self:fireEvent("minimized")
 		local inst = self.instance
-		local sSinfo = skipAnim and module.springInfo(0, 0) or settings.springTypes.fifternary
-		local pSinfo = skipAnim and module.springInfo(0, 0) or settings.springTypes.quaternary
+		local sSinfo = skipAnim and module.springInfo(0, 0) or settings.springTypes.secondary
+		local pSinfo = skipAnim and module.springInfo(0, 0) or settings.springTypes.tertiary
 
 		if self.lastKnownGoodSize then
 			local ls, lp = self.lastKnownGoodSize, self.lastKnownGoodPosition
@@ -577,12 +578,12 @@ function module.new(themeName)
 		if self.lastKnownGoodSize then
 			local ls, lp = self.lastKnownGoodSize, self.lastKnownGoodPosition
 			self.lastKnownGoodSize, self.lastKnownGoodPosition = nil, nil
-			self:spring(settings.springTypes.quaternary, { SizeOffset = ls, PositionOffset = lp, PositionRelative = Vector2.New(0.5, 0.5) })
+			self:spring(settings.springTypes.secondary, { SizeOffset = ls, PositionOffset = lp, SizeRelative = Vector2.New(0,0), PositionRelative = Vector2.New(0.5, 0.5) })
 		else
 			self.lastKnownGoodSize = inst.SizeOffset
 			self.lastKnownGoodPosition = inst.PositionOffset
-			self:spring(settings.springTypes.fifternary, {
-				SizeRelative = Vector2.New(1, 1),
+			self:spring(settings.springTypes.tertiary, {
+				SizeRelative = Vector2.New(0, 0),
 				SizeOffset = Vector2.New(0, 0),
 				PositionRelative = Vector2.New(0.5, 0.5),
 				PositionOffset = Vector2.New(0, 0),

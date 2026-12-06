@@ -81,6 +81,18 @@ function ThemeBuilder.build(schema, parent)
 		local child = ThemeBuilder.build(childSchema, element)
 		child.Name = name
 	end
+
+	if typeof(schema.Callback) == "function" then
+		print("schema callback'd")
+		local ok3, err = pcall(schema.Callback, element)
+		if not ok3 then
+			warn(string.format(
+				"[ThemeBuilder] callback '%s' failed on %s: %s",
+				tostring(schema.Callback), tostring(element.Name), tostring(err))
+			)
+		end
+	end
+
 	return element
 end
 

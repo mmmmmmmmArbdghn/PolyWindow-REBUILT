@@ -8,6 +8,8 @@ plug.init = function(window)
 
 	bplug.connections["tick"] = Hooks.Updated:Connect(function(dt)
 		Debug.try("Adapt:tick", function()
+			if window.lastKnownGoodSize ~= nil then return end
+
 			bplug.acc += dt
 			if bplug.acc < 0.25 then return end
 			bplug.acc = 0
@@ -43,21 +45,16 @@ plug.init = function(window)
 	
 			local fix = Vector2.New(0, 0)
 			
-
 			if tl.X > 0 then
-				print(1)
 				fix += Vector2.New(tl.X, 0)
 			end
 			if br.X < 0 then
-				print(2)
 				fix += Vector2.New(br.X, 0)
 			end
 			if tl.Y > 0 then
-				print(3)
 				fix += Vector2.New(0, tl.Y)
 			end
 			if br.Y < 0 then
-				print(4)
 				fix += Vector2.New(0, br.Y)
 			end
 	
