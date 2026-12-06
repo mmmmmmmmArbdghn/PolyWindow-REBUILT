@@ -213,7 +213,7 @@ function module.new(themeName)
     end
 
 	self.settings = self.tableCopy_deep(settings)
-	self.theme = themeName or settings.defaultTheme
+	self.theme = themeName ~= "" and themeName or settings.defaultTheme
 	self.id = module:genId()
 	self.plugins = {}
 	self.misc = { eventObjects = {}, eventConnections = {} }

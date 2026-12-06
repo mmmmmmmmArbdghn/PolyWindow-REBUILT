@@ -167,12 +167,12 @@ return {
                             IgnoreMouse = true,
                             Image = (function()
                                 local g = GradientImageAsset.New()
+								g.Series = ColorSeries.New(Color.New(1,1,1,1), Color.New(0,1,0,1))
                                 g.Height = 64
                                 g.Width = 64
                                 g.Fill = Enums.GradientImageFill.Linear
                                 g.FillFrom = Vector2.New(0,0)
-                                g.FillTo = Vector2.New(0,1)
-                                g.Series = ColorSeries.New(Color.New(1,1,1,1), Color.New(0,0,0,1))
+                                g.FillTo = Vector2.New(1,1)
                                 return g
                             end)(),
                         }

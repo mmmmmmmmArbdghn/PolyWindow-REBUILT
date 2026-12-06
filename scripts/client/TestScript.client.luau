@@ -3,6 +3,7 @@ wait(1)
 local PolyWindow = require(Hidden:WaitChild("Modules"):WaitChild("PolyWindow"))
 
 local button:UIButton = script.Parent
+local textinput:UITextInput = script.Parent.Parent:WaitChild("UITextInput")
 
 print("INIT FUNC")
 local testFunc = function()
@@ -16,8 +17,10 @@ local testFunc = function()
     content.HorizontalAlignment = Enums.HorizontalAlignment.Center
     content.VerticalAlignment = Enums.VerticalAlignment.Middle
 
+    --print(textinput.Text)
+
     local ok, window = pcall(function()
-        return PolyWindow:create(content, Vector2.New(460, 320) --[[, "AllHallowsEve"]])
+        return PolyWindow:create(content, Vector2.New(460, 320), textinput.Text)
     end)
     --print("create ok:", ok)
     if not ok then warn(window); return end
