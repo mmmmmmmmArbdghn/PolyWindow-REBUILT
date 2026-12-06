@@ -159,14 +159,19 @@ return {
                 Children = {
                     Shine = {
                         Class = "UIImage",
-						Callback = function(self)
+						Callback = function(self) --callback runs after properties has been set
 							print("this guy is:",self.Name)
 							self.Image.Height = 64
 							self.Image.Width = 64
 							self.Image.Fill = Enums.GradientImageFill.Radial --accepts radial
-							self.Imageg.FillFrom = Vector2.New(0,0)
+							self.Image.FillFrom = Vector2.New(0,0)
 							self.Image.FillTo = Vector2.New(0,1)
-							self.Image.Series = Color.New(1,0,1,1) --ColorSeries.New(Color.New(1,1,1,1), Color.New(0,1,0,1))
+
+							local series_pro_max = ColorSeries.New() --goes nil when chained for some reason??
+							series_pro_max:SetColor(0, Color.New(0, 1, 1, 1))
+							series_pro_max:SetColor(1, Color.New(1, 0, 1, 1))
+
+							self.Image.Series = series_pro_max --ColorSeries.New(Color.New(1,1,1,1), Color.New(0,1,0,1))
 						end,
                         Properties = {
                             SizeRelative = Vector2.New(1, 1),
