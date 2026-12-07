@@ -212,7 +212,9 @@ function module.new(themeName)
         return copy
     end
 
-	self.settings = self.tableCopy_deep(settings)
+	local settings = self.tableCopy_deep(settings)
+
+	self.settings = settings;
 	self.theme = themeName ~= "" and themeName or settings.defaultTheme
 	self.id = module:genId()
 	self.plugins = {}
@@ -228,6 +230,9 @@ function module.new(themeName)
 		local screen = Instance.New("UIView", gui)
 		screen.Name = "PolyWindow_Screen"
 		screen.SizeRelative = Vector2.New(1, 1)
+		screen.SizeOffset = Vector2.New(0,0)
+		screen.PositionRelative = Vector2.New(0.5,0.5)
+		screen.PositionOffset = Vector2.New(0,0)
 		screen.Color = Color.New(0, 0, 0, 0)
 		screen.IgnoreMouse = true
 		module.screen = screen
@@ -405,7 +410,7 @@ function module.new(themeName)
 	-- calculates the offset between instance and canvas sizes.
 	-- @return vector2: the content offset
 	function self:getContentOffset()
-		return (self.instance.AbsoluteSize - self.canvas.AbsoluteSize) + settings.offsets.contentOffset
+		return (self.instance.AbsoluteSize - self.canvas.AbsoluteSize)
 	end
 
 	-- applies a table of properties to the window instance.
@@ -520,12 +525,20 @@ function module.new(themeName)
 		local idx = table.find(module.space, self)
 		if idx then table.remove(module.space, idx) end
 		table.insert(module.space, self)
+		local ltick = tick()
 		for i, w in ipairs(module.space) do
-			if w.instance then
-				w.instance.ZIndex = i
+			if tick() - ltick > settings.executionTimeBudget then wait(0.1); print("EXEC_LIMIT") end
+			ltick = tick()
+			local inst = w.instance
+			if inst then
+				inst.ZIndex = i
 				w:fireEvent(w == self and "focus" or "unfocus")
 			end
 		end
+		local ok, msg = pcall(function(...)
+			self:arrangeLayout_reparent({self.instance})
+		end)
+		if not ok then warn(msg) end
 		return self
 	end
 
@@ -578,15 +591,24 @@ function module.new(themeName)
 		if self.lastKnownGoodSize then
 			local ls, lp = self.lastKnownGoodSize, self.lastKnownGoodPosition
 			self.lastKnownGoodSize, self.lastKnownGoodPosition = nil, nil
-			self:spring(settings.springTypes.secondary, { SizeOffset = ls, PositionOffset = lp, SizeRelative = Vector2.New(0,0), PositionRelative = Vector2.New(0.5, 0.5) })
+			self:spring(settings.springTypes.secondary, {
+				PositionRelative = Vector2.New(0.5, 0.5),
+				PositionOffset = lp,
+			})
+			self:spring(settings.springTypes.primary, {
+				SizeRelative = Vector2.New(0,0),
+				SizeOffset = ls,
+			})
 		else
 			self.lastKnownGoodSize = inst.SizeOffset
 			self.lastKnownGoodPosition = inst.PositionOffset
-			self:spring(settings.springTypes.tertiary, {
-				SizeRelative = Vector2.New(0, 0),
-				SizeOffset = Vector2.New(0, 0),
+			self:spring(settings.springTypes.primary, {
 				PositionRelative = Vector2.New(0.5, 0.5),
 				PositionOffset = Vector2.New(0, 0),
+			})
+			self:spring(settings.springTypes.secondary, {
+				SizeRelative = Vector2.New(1, 1),
+				SizeOffset = Vector2.New(0, 0),
 			})
 		end
 		return self

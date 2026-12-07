@@ -83,7 +83,6 @@ function ThemeBuilder.build(schema, parent)
 	end
 
 	if typeof(schema.Callback) == "function" then
-		print("schema callback'd")
 		local ok3, err = pcall(schema.Callback, element)
 		if not ok3 then
 			warn(string.format(

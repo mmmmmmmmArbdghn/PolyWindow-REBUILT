@@ -18,16 +18,22 @@ plug.init = function(window)
 	local rz = nil
 	local posOffset_final = Vector2.Zero
 	on("start", input.MouseDown, function()
+		local gp = window.lastKnownGoodPosition
+		local gs = window.lastKnownGoodSize or Vector2.Zero
 		rz = {
-			start = Input.MousePosition,
+			start = gp and (gp) or Input.MousePosition,
 			size = window.instance.SizeOffset,
 			pos = window.instance.PositionOffset,
 			pivot = window.instance.PivotPoint,
 		}
+		print(Input.MousePosition, gp, rz.start)
 		window:focus()
 	end)
 	on("move", Input.MouseMoved, function(m)
 		if not rz then return end
+
+		if window.lastKnownGoodPosition then window:maximize() end
+
 		local delta = Input.MousePosition - rz.start
 		local newSize = rz.size + delta
 		local finalSize = Vector2.New(

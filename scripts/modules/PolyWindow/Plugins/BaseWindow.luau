@@ -19,7 +19,9 @@ plug.init = function(window)
 	bplug.settings = window.tableCopy_deep(plug.global_settings)
 
 	local origSize = window.instance.SizeOffset
-	local base = window.baseColor
+	local base = window.subInstance.Color
+
+	local borderCol = window.instance.BorderColor
 
 	local i_so, i_s = stretch(origSize - bplug.settings.io_offset, Vector2.New(2, 2))
 	local e_so, e_s = stretch(origSize, Vector2.One)
@@ -29,11 +31,13 @@ plug.init = function(window)
 		SizeOffset = i_so,
 		Scale = i_s,
 		Color = withAlpha(base, 0),
+		BorderColor = withAlpha(borderCol, 0),
 	})
 	window:spring(window.settings.springTypes.primary, {
 		SizeOffset = e_so,
 		Scale = e_s,
 		Color = withAlpha(base, window.settings.transparency.activeAlpha),
+		BorderColor = borderCol,
 	})
 
 	window:bindEvent("focus", function()
@@ -56,15 +60,20 @@ plug.quit = function(window)
 	if shadow then
 		shadow:Destroy()
 	end
-	
+
 	local origSize = window.instance.SizeOffset
+	local base = window.subInstance.Color
+	
+	local borderCol = window.instance.BorderColor
+	
 	local e_so, e_s = stretch(origSize - bplug.settings.io_offset, Vector2.New(0.5, 0.5))
 
 	window:playSound("OutroSound")
 	window:spring(window.settings.springTypes.primary, {
 		SizeOffset = e_so,
 		Scale = e_s,
-		Color = Color.New(window.baseColor.R, window.baseColor.G, window.baseColor.B, 0),
+		Color = withAlpha(base, 0),
+		BorderColor = withAlpha(borderCol, 0),
 	})
 	plug[window.id] = nil
 end

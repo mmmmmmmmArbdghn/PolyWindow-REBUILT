@@ -21,7 +21,7 @@ set.currentWCreateManager = nil
 set.headerHeight = 32
 set.outroTime = 0.45
 set.grid = Vector2.New(0, 0)
-set.executionTimeBudget = 1 / 120
+set.executionTimeBudget = (1 / 600)
 
 set.springTypes = {
 	primary = set.spring.springInfo(0.5, 2),
@@ -32,7 +32,6 @@ set.springTypes = {
 	snappy = set.spring.springInfo(0.22, 0),
 }
 
-set.offsets = { contentOffset = Vector2.New(0, 2) }
 set.transparency = { activeAlpha = 0.95, inactiveAlpha = 0.8 }
 print("config done")
 print("+++++++++++ settings done ++++++++++++")

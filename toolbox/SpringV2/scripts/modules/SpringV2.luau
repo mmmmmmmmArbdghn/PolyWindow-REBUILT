@@ -105,6 +105,25 @@ function Signal:Connect(func)
     return connection
 end
 
+function Signal:Once(func)
+    local connection
+    connection = self:Connect(function(...)
+        connection:Disconnect()
+        func(...)
+    end)
+    return connection
+end
+
+function Signal:Wait()
+    local thread = coroutine.running()
+    local connection
+    connection = self:Connect(function(...)
+        connection:Disconnect()
+        coroutine.wrap(thread)(...)
+    end)
+    return coroutine.yield()
+end
+
 function Signal:Fire(...)
     local prev = nil
     local node = self._head

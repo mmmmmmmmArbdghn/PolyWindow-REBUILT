@@ -18,7 +18,7 @@ end
 -- helper colors (to make it easier to modify)
 local C = {
 	Body = Color.New(0, 0, 0, 0.75),
-	Border = Color.New(.65, .65, .65, 0.125),
+	Border = Color.New(.45, .45, .45, 0.9),
 	Header = Color.New(.5, .5, .5, 0.5),
 	Button = Color.FromHex("#7b838d7d"),
 	Text = Color.FromHex("#E8EDF2"),
@@ -40,8 +40,10 @@ return {
 			SizeOffset = Vector2.New(300, 200),
 			PositionRelative = Vector2.New(0.5, 0.5),
 			PivotPoint = Vector2.New(0.5, 0.5),
-			MaskMode = Enums.UIMaskMode.ClipOnly,
+			MaskMode = Enums.UIMaskMode.ClipAndDraw,
 			Color = C.Solid,
+			BorderWidth = 1.5,
+			BorderColor = C.Border,
 			CornerRadius = 12,
 			ZIndex = 1,
 			--Scale = Vector2.New(3, 3),
@@ -66,9 +68,7 @@ return {
 					SizeOffset = Vector2.New(0, 0),
 					PositionRelative = Vector2.New(0, 0),
 					PivotPoint = Vector2.New(0, 0),
-					Color = C.Body, --C.Body
-					BorderWidth = 1.5,
-					BorderColor = C.Border,
+					Color = C.Body,
 					CornerRadius = 12,
 					--ZIndex = -1,
 				},

@@ -27,10 +27,8 @@ plug.init = function(window)
 			local pPos, pSize = parent.AbsolutePosition, parent.AbsoluteSize
 			local aPos, aSize = dragInput.AbsolutePosition, dragInput.AbsoluteSize
 
-			-- observation: WHY DOES IT NEED AN EXTRA INSET OF 50??? HUH????
-			local stupid_hardcode = 50
 			local workingAxis = math.min(aSize.X, aSize.Y)
-			inset = inset + Vector2.One*(stupid_hardcode + workingAxis)
+			inset = inset + Vector2.One*(workingAxis)
 	
 			local p_tl = pPos
 			local p_br = pPos + pSize

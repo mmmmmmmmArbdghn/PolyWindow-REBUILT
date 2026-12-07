@@ -16,13 +16,13 @@ local function audio(preset, volume, pitch)
 end
 
 local C = {
-	Body = Color.FromRGB(100, 0, 0, 0.75),
-	Border = Color.New(.65, .65, .65, 0.125),
+	Body = Color.FromRGB(100, 30, 0, 0.75),
+	Border = Color.New(1, .0, 1, 0.75),
 	Header = Color.FromRGB(255, 135, 50, 0.5),
 	Button = Color.FromRGB(0, 125, 0, 0.5),
 	Text = Color.FromHex("#E8EDF2"),
 	Title = Color.FromHex("#F5F8FA"),
-	Grip = Color.FromRGB(150,150,0,0.75),
+	Grip = Color.FromRGB(255, 195, 135, 0.75),
 	Shadow = Color.New(50, 50, 0, 0.115),
 	Clear = Color.New(0, 0, 0, 0),
 	SemiSolid = Color.New(0,0,0,0.75),
@@ -30,6 +30,11 @@ local C = {
 }
 
 local J = Enums.BuiltInAudioPreset.Jump
+
+local cornerRadius = 12
+
+local shineSizeOffset = Vector2.New(-4,-4)
+local shineCornerRadius = 12
 
 return {
 	Base_Window = {
@@ -39,9 +44,11 @@ return {
 			SizeOffset = Vector2.New(300, 200),
 			PositionRelative = Vector2.New(0.5, 0.5),
 			PivotPoint = Vector2.New(0.5, 0.5),
-			MaskMode = Enums.UIMaskMode.ClipOnly,
+			MaskMode = Enums.UIMaskMode.ClipAndDraw,
 			Color = C.Solid,
-			CornerRadius = 12,
+			BorderWidth = 1.5,
+			BorderColor = C.Border,
+			CornerRadius = cornerRadius,
 			ZIndex = 1,
 			--Scale = Vector2.New(3, 3),
 		},
@@ -65,10 +72,8 @@ return {
 					SizeOffset = Vector2.New(0, 0),
 					PositionRelative = Vector2.New(0, 0),
 					PivotPoint = Vector2.New(0, 0),
-					Color = C.Body, --C.Body
-					BorderWidth = 1.5,
-					BorderColor = C.Border,
-					CornerRadius = 12,
+					Color = C.Body,
+					CornerRadius = cornerRadius,
 					--ZIndex = -1,
 				},
 				Children = {
@@ -81,6 +86,50 @@ return {
 							ClipDescendants = true,
 							Color = C.Clear,
 						},
+					},
+					ShineContainer = { --for image corner radius
+						Class = "UIView",
+						Properties = {
+							SizeRelative = Vector2.New(1, 0),
+							SizeOffset = shineSizeOffset + Vector2.New(0,30),
+							PositionRelative = Vector2.New(0.5, 1),
+							PositionOffset = Vector2.New(0,shineSizeOffset.Y*0.5),
+							PivotPoint = Vector2.New(0.5, 1),
+							IgnoreMouse = true,
+							CornerRadius = shineCornerRadius,
+							MaskMode = Enums.UIMaskMode.ClipOnly,
+							Color = C.Solid,
+							ZIndex = 1,
+						},
+						Children = {
+							Shine = {
+								Class = "UIImage",
+								Callback = function(self) --callback runs after properties has been set
+									self.Image.Height = 64
+									self.Image.Width = 64
+									self.Image.Fill = Enums.GradientImageFill.Linear
+									self.Image.FillFrom = Vector2.New(0,0)
+									self.Image.FillTo = Vector2.New(0,1)
+
+									local series = ColorSeries.New() --goes nil when chained for some reason??
+									series:AddPoint(-0.1, Color.New(1, 1, 1, 0)) --required to fix 1 pixel thick artifact
+									series:AddPoint(0, Color.New(1, 1, 1, 0))
+									series:AddPoint(0.5, Color.New(1, 1, 1, 0))
+									series:AddPoint(0.75, Color.New(1, 1, 1, 0.175))
+									series:SetColor(5, Color.New(1, 1, 1, 0.25)) --WHY??????? MANUAL END POINT????
+
+									self.Image.Series = series
+								end,
+								Properties = {
+									SizeRelative = Vector2.New(1, 1),
+									SizeOffset = Vector2.New(0, 0),
+									PositionRelative = Vector2.New(1, 0),
+									PivotPoint = Vector2.New(1, 0),
+									IgnoreMouse = true,
+									Image = GradientImageAsset.New(),
+								}
+							}
+						}
 					},
 				}
 			},
@@ -143,35 +192,37 @@ return {
 					--Color = C.Clear,
 				},
 			},
-            ShineContainer = {
+            ShineContainer = { --for image corner radius
                 Class = "UIView",
 				Properties = {
 					SizeRelative = Vector2.New(1, 1),
-					SizeOffset = Vector2.New(-10, -10),
+					SizeOffset = shineSizeOffset,
                     PositionRelative = Vector2.New(0.5, 0.5),
                     PivotPoint = Vector2.New(0.5, 0.5),
 					IgnoreMouse = true,
-                    CornerRadius = 8,
+                    CornerRadius = shineCornerRadius,
                     MaskMode = Enums.UIMaskMode.ClipOnly,
 					Color = C.Solid,
-                    ZIndex = 3,
+                    ZIndex = 1,
 				},
                 Children = {
                     Shine = {
                         Class = "UIImage",
 						Callback = function(self) --callback runs after properties has been set
-							print("this guy is:",self.Name)
 							self.Image.Height = 64
 							self.Image.Width = 64
-							self.Image.Fill = Enums.GradientImageFill.Radial --accepts radial
+							self.Image.Fill = Enums.GradientImageFill.Linear
 							self.Image.FillFrom = Vector2.New(0,0)
 							self.Image.FillTo = Vector2.New(0,1)
 
-							local series_pro_max = ColorSeries.New() --goes nil when chained for some reason??
-							series_pro_max:SetColor(0, Color.New(0, 1, 1, 1))
-							series_pro_max:SetColor(1, Color.New(1, 0, 1, 1))
+							local series = ColorSeries.New() --goes nil when chained for some reason??
+							series:AddPoint(-0.1, Color.New(1, 1, 1, 0.5)) --required to fix 1 pixel thick artifact
+							series:AddPoint(0, Color.New(1, 1, 1, 0.5))
+							series:AddPoint(0.25, Color.New(1, 1, 1, 0.175))
+							series:AddPoint(0.5, Color.New(1, 1, 1, 0))
+							series:SetColor(5, Color.New(1, 1, 1, 0)) --WHY??????? MANUAL END POINT????
 
-							self.Image.Series = series_pro_max --ColorSeries.New(Color.New(1,1,1,1), Color.New(0,1,0,1))
+							self.Image.Series = series
 						end,
                         Properties = {
                             SizeRelative = Vector2.New(1, 1),

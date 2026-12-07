@@ -6,7 +6,9 @@ plug.init = function(window)
 	local bplug = { connections = {}, headerButtons = {}, label = "" }
 	bplug.settings = window.tableCopy_deep(plug.global_settings)
 
-	bplug.instance = window:build("Header")
+	local hparent = window.instance:WaitChild("Container")
+
+	bplug.instance = window:build("Header", hparent)
 	local header = bplug.instance
 	local labelFrame = header:WaitChild("LabelFrame")
 	local label = labelFrame:WaitChild("HeaderLabel")
@@ -100,11 +102,53 @@ plug.init = function(window)
 			return
 		end
 		bplug.lastTap = now
-		drag = { start = Input.MousePosition, pos = window.instance.PositionOffset }
+
+		local isMaximized = window.lastKnownGoodPosition ~= nil and window.lastKnownGoodSize ~= nil
+		local mousePos = Input.MousePosition
+		local restorePos = nil
+
+		if isMaximized then
+			local gs = window.lastKnownGoodSize
+			local parentSize = window.instance.Parent.AbsoluteSize
+			local screenCenter = parentSize * 0.5
+
+			-- PositionOffset is "offset from parent center", NOT the world center.
+			local maxCenter = screenCenter + window.instance.PositionOffset
+			local maxSize = window.instance.AbsoluteSize
+			local maxTopLeft = maxCenter - maxSize * 0.5
+
+			local rx = (mousePos.X - maxTopLeft.X) / maxSize.X
+			local oy = mousePos.Y - maxTopLeft.Y
+
+			local newTopLeftX = mousePos.X - rx * gs.X
+			local newTopLeftY = mousePos.Y - oy
+			local newCenter = Vector2.New(
+				newTopLeftX + gs.X * 0.5,
+				newTopLeftY + gs.Y * 0.5
+			)
+
+			-- Convert back to PositionOffset so maximize()/spring() read the right value.
+			restorePos = newCenter - screenCenter
+		end
+
+		drag = {
+			start = mousePos,
+			pos = restorePos or window.instance.PositionOffset,
+			restorePos = restorePos,
+		}
 		window:focus()
 	end)
 	on("dragMove", Input.MouseMoved, function(m)
 		if not drag then return end
+
+		-- If we were maximized at dragStart, redirect the restore to our cursor-aware position
+		-- before asking maximize() to un-maximize. maximize() will read
+		-- lastKnownGoodPosition, animate size to lastKnownGoodSize, and clear both.
+		if window.lastKnownGoodPosition and drag.restorePos then
+			window.lastKnownGoodPosition = drag.restorePos
+			window:maximize()
+		end
+
 		local delta = Input.MousePosition - drag.start
 		delta = Vector2.New(
 			window.snapXToGrid(window.settings.grid.X, delta.X),
@@ -116,7 +160,7 @@ plug.init = function(window)
 		if key == Enums.KeyCode.MouseLeft then drag = nil end
 	end)
 
-	bplug:addButton("X", function() window:destroy() end, 28, true, 10000)
+	bplug:addButton("X", function() window:destroy() end, 40, true, 10000)
 
 	plug[window.id] = bplug
 end
