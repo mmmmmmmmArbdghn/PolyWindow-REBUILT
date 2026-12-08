@@ -87,6 +87,7 @@ return {
 							SizeOffset = Vector2.New(0, -headerHeight),
 							PositionOffset = Vector2.New(0, headerHeight*0.5),
 							ClipDescendants = true,
+							MaskMode = Enums.UIMaskMode.ClipOnly,
 							Color = C.Clear,
 						},
 					},

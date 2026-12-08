@@ -3,7 +3,7 @@ wait(1)
 local PolyWindow = require(Hidden:WaitChild("Modules"):WaitChild("PolyWindow"))
 
 local button:UIButton = script.Parent
-local textinput:UITextInput = script.Parent.Parent:WaitChild("UITextInput")
+local textinput:UIButton = script.Parent.Parent:WaitChild("Theme")
 local minmax:UITextInput = script.Parent.Parent:WaitChild("MinMax")
 
 local function get_minmax(window)
@@ -65,5 +65,48 @@ local testFunc = function()
     --print("== test end ==")
 end
 
+local function themeSelect()
+    local c = Instance.New("UIScrollView")::UIScrollView
+    c.PositionRelative = Vector2.Zero
+    c.PositionOffset = Vector2.Zero
+    c.SizeRelative = Vector2.One
+    c.SizeOffset = Vector2.Zero
+    c.PivotPoint = Vector2.Zero
+
+    local layout = Instance.New("UIVLayout")::UIVLayout
+    layout.PositionRelative = Vector2.Zero
+    layout.PositionOffset = Vector2.Zero
+    layout.SizeRelative = Vector2.One
+    layout.SizeOffset = Vector2.Zero
+    layout.PivotPoint = Vector2.Zero
+
+    layout.Parent = c
+
+    local window = PolyWindow:create(c, Vector2.New(600, 420), textinput.Text)
+
+    local themes:Folder = window.settings.themes
+    for i, theme:Script in pairs(themes:GetChildren()) do
+        local sb = Instance.New("UIButton")::UIButton
+        sb.Text = ""
+        sb.PositionRelative = Vector2.Zero
+        sb.PositionOffset = Vector2.Zero
+        sb.SizeRelative = Vector2.New(1,0)
+        sb.SizeOffset = Vector2.New(0,400)
+        sb.PivotPoint = Vector2.Zero
+
+        sb.Clicked:Connect(function(...)
+            textinput.Text = theme.Name
+        end)
+
+        sb.Parent = layout
+
+        --print("PREPARE FOR CRASH FOR WHATEVER REASON")
+        --DO NOT TRY SETTING CONTENT TO c (IT WILL CRASH POLYTORIA)
+        local sbwin = PolyWindow:create(Instance.New("UIView"), Vector2.New(460, 320), theme.Name)
+        sbwin:setParent(sb)
+    end
+end
+
 print("CONNECTING")
 button.Clicked:Connect(testFunc)
+textinput.Clicked:Connect(themeSelect)

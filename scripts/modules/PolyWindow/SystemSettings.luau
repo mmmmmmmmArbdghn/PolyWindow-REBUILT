@@ -32,7 +32,7 @@ set.springTypes = {
 	snappy = set.spring.springInfo(0.22, 0),
 }
 
-set.transparency = { activeAlpha = 0.95, inactiveAlpha = 0.8 }
+set.transparency = { activeAlpha = 1, inactiveAlpha = 0.8 }
 print("config done")
 print("+++++++++++ settings done ++++++++++++")
 
