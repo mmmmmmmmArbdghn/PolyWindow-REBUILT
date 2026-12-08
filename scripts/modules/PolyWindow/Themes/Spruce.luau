@@ -158,7 +158,7 @@ return {
 		Class = "UIView",
 		Properties = {
 			SizeRelative = Vector2.New(1, 0),
-			SizeOffset = Vector2.New(headerHeight),
+			SizeOffset = Vector2.New(0, headerHeight),
 			PositionRelative = Vector2.New(0, 0),
 			PivotPoint = Vector2.New(0, 0),
 			Color = C.Header,
