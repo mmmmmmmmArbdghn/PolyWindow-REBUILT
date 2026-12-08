@@ -38,7 +38,10 @@ plug.init = function(window)
 		Scale = e_s,
 		Color = withAlpha(base, window.settings.transparency.activeAlpha),
 		BorderColor = borderCol,
-	})
+	}, function()
+		window.minSize = Vector2.New(window.minSize.X, window:getContentOffset().Y)
+		window:fireEvent("introCallback")
+	end)
 
 	window:bindEvent("focus", function()
 		window:spring(window.settings.springTypes.secondary, { Color = withAlpha(window.baseColor, window.settings.transparency.activeAlpha) })

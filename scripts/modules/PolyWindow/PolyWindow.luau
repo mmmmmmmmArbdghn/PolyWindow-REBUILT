@@ -215,6 +215,7 @@ function module.new(themeName)
 	local settings = self.tableCopy_deep(settings)
 
 	self.settings = settings;
+	self.debug = Debug
 	self.theme = themeName ~= "" and themeName or settings.defaultTheme
 	self.id = module:genId()
 	self.plugins = {}
@@ -222,7 +223,7 @@ function module.new(themeName)
 	self.lastKnownGoodSize = nil
 	self.lastKnownGoodPosition = nil
 
-	self.minSize = Vector2.New(100, 0) --y axis gets changed upon header plugin init
+	self.minSize = Vector2.New(100, 0) --y axis gets changed later by BaseWindow on intro callback
 	self.maxSize = Vector2.New(math.huge, math.huge)
 
 	if not module.screen then
@@ -626,6 +627,7 @@ function module.new(themeName)
 	self:addEvent("unfocus")
 	self:addEvent("minimized")
 	self:addEvent("maximized")
+	self:addEvent("introCallback")
 
 	self:connect("baseDestroying", base.Destroying, function()
 		if self.id then module.destroyWindow(self.id) end

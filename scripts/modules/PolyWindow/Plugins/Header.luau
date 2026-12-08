@@ -15,9 +15,6 @@ plug.init = function(window)
 	local dragInput = labelFrame:WaitChild("Input")
 	local buttonStrip = header:WaitChild("Buttons")
 
-	local header_absSize = header.SizeOffset
-	window.minSize = Vector2.New(window.minSize.X, header_absSize.Y)
-
 	local function on(id, signal, fn)
 		bplug.connections[id] = signal:Connect(function(...)
 			Debug.try("Header:" .. id, fn, ...)

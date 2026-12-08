@@ -4,6 +4,22 @@ local PolyWindow = require(Hidden:WaitChild("Modules"):WaitChild("PolyWindow"))
 
 local button:UIButton = script.Parent
 local textinput:UITextInput = script.Parent.Parent:WaitChild("UITextInput")
+local minmax:UITextInput = script.Parent.Parent:WaitChild("MinMax")
+
+local function get_minmax(window)
+    local rawText = minmax.Text
+
+    local parts = string.split(rawText, ":")
+
+    local co = window:getContentOffset()
+
+    local minX = tonumber(parts[1]) or co.X
+    local minY = tonumber(parts[2]) or co.Y
+    local maxX = tonumber(parts[3]) or math.huge
+    local maxY = tonumber(parts[4]) or math.huge
+    
+    return Vector2.New(minX, minY), Vector2.New(maxX, maxY)
+end
 
 print("INIT FUNC")
 local testFunc = function()
@@ -25,8 +41,11 @@ local testFunc = function()
     --print("create ok:", ok)
     if not ok then warn(window); return end
 
-    window.maxSize = Vector2.New(500, 380)
-
+    window:bindEvent("introCallback", function()
+        window.minSize, window.maxSize = get_minmax(window)
+        print("SET MINMAXSZ!!")
+    end)
+    
     local header = window:getPlugin("Header")
     header:setLabel("Test Window")
     header:addButton("error test", function() error("intentional test error") end)

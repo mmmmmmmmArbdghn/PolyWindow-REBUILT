@@ -18,27 +18,33 @@ plug.init = function(window)
 	local rz = nil
 	local posOffset_final = Vector2.Zero
 	on("start", input.MouseDown, function()
-		local gp = window.lastKnownGoodPosition
-		local gs = window.lastKnownGoodSize or Vector2.Zero
 		rz = {
-			start = gp and (gp) or Input.MousePosition,
+			start = Input.MousePosition,
 			size = window.instance.SizeOffset,
 			pos = window.instance.PositionOffset,
 			pivot = window.instance.PivotPoint,
+			wasMaximized = window.lastKnownGoodPosition
+							and window.lastKnownGoodSize --original size too
 		}
-		print(Input.MousePosition, gp, rz.start)
+		if rz.wasMaximized then
+			local container_size = window.instance.Parent.AbsoluteSize
+
+			rz.size = container_size
+			rz.pos = container_size*rz.pivot - rz.wasMaximized*rz.pivot
+			rz.start = rz.start + container_size*rz.pivot - rz.wasMaximized*rz.pivot
+		end
 		window:focus()
 	end)
 	on("move", Input.MouseMoved, function(m)
 		if not rz then return end
 
-		if window.lastKnownGoodPosition then window:maximize() end
+		if window.lastKnownGoodPosition then window:maximize() end --only once
 
 		local delta = Input.MousePosition - rz.start
 		local newSize = rz.size + delta
 		local finalSize = Vector2.New(
-			math.clamp(newSize.X, window.minSize.X, window.maxSize.X),
-			math.clamp(newSize.Y, window.minSize.Y, window.maxSize.Y)
+			math.min(math.max(newSize.X, window.minSize.X), window.maxSize.X),
+			math.min(math.max(newSize.Y, window.minSize.Y), window.maxSize.Y)
 		)
 		
 		-- DO NOT TOUCH
