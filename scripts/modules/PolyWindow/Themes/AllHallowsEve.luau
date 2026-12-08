@@ -1,5 +1,6 @@
 -- do not use right now!!! has a bug that prevents UIImage being scripted to gradients
 -- would probably finished in halloween (unless i can't figure out how to script gradients)
+-- ^^^^^^^ FINISHED IN DECEMBER 4TH!!! also you can use this now
 
 
 local function font(preset, weight)
@@ -30,6 +31,8 @@ local C = {
 }
 
 local J = Enums.BuiltInAudioPreset.Jump
+
+local headerHeight = 32
 
 local cornerRadius = 12
 
@@ -81,8 +84,8 @@ return {
 						Class = "UIView",
 						Properties = {
 							SizeRelative = Vector2.New(1, 1),
-							SizeOffset = Vector2.New(0, -32),
-							PositionOffset = Vector2.New(0, 32),
+							SizeOffset = Vector2.New(0, -headerHeight),
+							PositionOffset = Vector2.New(0, headerHeight*0.5),
 							ClipDescendants = true,
 							Color = C.Clear,
 						},
@@ -140,7 +143,7 @@ return {
 		Class = "UIView",
 		Properties = {
 			SizeRelative = Vector2.New(1, 0),
-			SizeOffset = Vector2.New(0, 32),
+			SizeOffset = Vector2.New(0, headerHeight),
 			PositionRelative = Vector2.New(0, 0),
 			PivotPoint = Vector2.New(0, 0),
 			Color = C.Header,

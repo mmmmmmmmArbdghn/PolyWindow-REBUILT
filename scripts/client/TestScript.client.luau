@@ -25,13 +25,24 @@ print("INIT FUNC")
 local testFunc = function()
     --print("== PolyWindow test start ==")
 
-    local content = Instance.New("UILabel")::UILabel
-    content.Color = Color.New(0,0,0,0)
-    content.Text = "Put anything in here lol"
-    content.TextColor = Color.FromHex("#E8EDF2")
-    content.SizeRelative = Vector2.New(1, 1)
-    content.HorizontalAlignment = Enums.HorizontalAlignment.Center
-    content.VerticalAlignment = Enums.VerticalAlignment.Middle
+    local content
+
+    if textinput.Text == "Lemonade" then
+        content = Instance.New("UIImage")::UIImage
+        content.SizeOffset = Vector2.New(250,250)
+        content.PositionRelative = Vector2.New(0.5,0.5)
+        content.PositionOffset = Vector2.New(0,0)
+        content.PivotPoint = Vector2.New(0.5,0.5)
+        content.Image = PTImageAsset.FromID(276488)
+    else
+        content = Instance.New("UILabel")::UILabel
+        content.Color = Color.New(0,0,0,0)
+        content.Text = "Put anything in here lol"
+        content.TextColor = Color.FromHex("#E8EDF2")
+        content.SizeRelative = Vector2.New(1, 1)
+        content.HorizontalAlignment = Enums.HorizontalAlignment.Center
+        content.VerticalAlignment = Enums.VerticalAlignment.Middle
+    end
 
     --print(textinput.Text)
 

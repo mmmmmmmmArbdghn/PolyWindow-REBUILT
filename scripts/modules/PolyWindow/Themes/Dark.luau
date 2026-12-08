@@ -32,6 +32,8 @@ local C = {
 
 local J = Enums.BuiltInAudioPreset.Jump
 
+local headerHeight = 32
+
 return {
 	Base_Window = {
 		Class = "UIView",
@@ -77,8 +79,8 @@ return {
 						Class = "UIView",
 						Properties = {
 							SizeRelative = Vector2.New(1, 1),
-							SizeOffset = Vector2.New(0, -32),
-							PositionOffset = Vector2.New(0, 32),
+							SizeOffset = Vector2.New(0, -headerHeight),
+							PositionOffset = Vector2.New(0, headerHeight*0.5),
 							ClipDescendants = true,
 							Color = C.Clear,
 						},
@@ -92,7 +94,7 @@ return {
 		Class = "UIView",
 		Properties = {
 			SizeRelative = Vector2.New(1, 0),
-			SizeOffset = Vector2.New(0, 32),
+			SizeOffset = Vector2.New(0, headerHeight),
 			PositionRelative = Vector2.New(0, 0),
 			PivotPoint = Vector2.New(0, 0),
 			Color = C.Header,
