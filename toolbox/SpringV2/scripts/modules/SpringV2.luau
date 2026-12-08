@@ -73,7 +73,7 @@ local loadStart_CPU = os.clock()
 
 local PropertyHandler = require(script:WaitChild("PropertyHandler")::ModuleScript)
 
--- Micro optimizations
+-- micro optimizations
 local min, max, sqrt, exp, cos, sin, log, abs = math.min, math.max, math.sqrt, math.exp, math.cos, math.sin, math.log, math.abs
 local pi = math.pi
 
@@ -86,7 +86,7 @@ module.log_epsilon = log(module.epsilon)
 module.settlePosEpsilon = 1e-5
 module.settleVelEpsilon = 1e-4
 
--- Custom High-Performance Signal (Replaces Instance.New("Signal") & BindableEvent)
+-- custom high-performance signal (replaces Instance.New("Signal") & BindableEvent)
 local Signal = {}
 Signal.__index = Signal
 

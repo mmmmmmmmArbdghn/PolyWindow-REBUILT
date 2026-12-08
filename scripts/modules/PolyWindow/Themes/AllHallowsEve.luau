@@ -104,19 +104,19 @@ return {
 						Children = {
 							Shine = {
 								Class = "UIImage",
-								Callback = function(self) --callback runs after properties has been set
+								Callback = function(self) -- callback runs after properties has been set
 									self.Image.Height = 64
 									self.Image.Width = 64
 									self.Image.Fill = Enums.GradientImageFill.Linear
 									self.Image.FillFrom = Vector2.New(0,0)
 									self.Image.FillTo = Vector2.New(0,1)
 
-									local series = ColorSeries.New() --goes nil when chained for some reason??
-									series:AddPoint(-0.1, Color.New(1, 1, 1, 0)) --required to fix 1 pixel thick artifact
+									local series = ColorSeries.New() -- goes nil when chained for some reason??
+									series:AddPoint(-0.1, Color.New(1, 1, 1, 0)) -- required to fix 1 pixel thick artifact
 									series:AddPoint(0, Color.New(1, 1, 1, 0))
 									series:AddPoint(0.5, Color.New(1, 1, 1, 0))
 									series:AddPoint(0.75, Color.New(1, 1, 1, 0.175))
-									series:SetColor(5, Color.New(1, 1, 1, 0.25)) --WHY??????? MANUAL END POINT????
+									series:SetColor(5, Color.New(1, 1, 1, 0.25)) -- WHY??????? MANUAL END POINT????
 
 									self.Image.Series = series
 								end,

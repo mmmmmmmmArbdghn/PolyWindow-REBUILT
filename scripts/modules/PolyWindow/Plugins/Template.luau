@@ -2,11 +2,11 @@ local plug = {}
 plug.global_settings = require(script:FindChild(script.Name))
 
 plug.init = function(window)
-	--local Debug = window.settings.debug
 	local bplug = { connections = {} }
 	bplug.settings = window.tableCopy_deep(plug.global_settings)
 
     -- put your init code here
+	-- you can also debug with window.debug
 
 	plug[window.id] = bplug
 end

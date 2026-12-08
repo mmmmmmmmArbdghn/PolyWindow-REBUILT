@@ -24,7 +24,7 @@ plug.init = function(window)
 			pos = window.instance.PositionOffset,
 			pivot = window.instance.PivotPoint,
 			wasMaximized = window.lastKnownGoodPosition
-							and window.lastKnownGoodSize --original size too
+							and window.lastKnownGoodSize -- original size too
 		}
 		if rz.wasMaximized then
 			local container_size = window.instance.Parent.AbsoluteSize
@@ -38,7 +38,7 @@ plug.init = function(window)
 	on("move", Input.MouseMoved, function(m)
 		if not rz then return end
 
-		if window.lastKnownGoodPosition then window:maximize() end --only once
+		if window.lastKnownGoodPosition then window:maximize() end -- only once
 
 		local delta = Input.MousePosition - rz.start
 		local newSize = rz.size + delta
