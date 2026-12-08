@@ -106,11 +106,11 @@ plug.init = function(window)
 
 		if isMaximized then
 			local gs = window.lastKnownGoodSize
-			local parentSize = window.instance.Parent.AbsoluteSize
-			local screenCenter = parentSize * 0.5
-
-			-- PositionOffset is "offset from parent center", NOT the world center.
-			local maxCenter = screenCenter + window.instance.PositionOffset
+			local parent = window.instance.Parent
+			local parentSize = parent.AbsoluteSize
+			local parentAbsCenter = parent.AbsolutePosition + parentSize * 0.5
+			
+			local maxCenter = parentAbsCenter + window.instance.PositionOffset
 			local maxSize = window.instance.AbsoluteSize
 			local maxTopLeft = maxCenter - maxSize * 0.5
 
@@ -124,8 +124,8 @@ plug.init = function(window)
 				newTopLeftY + gs.Y * 0.5
 			)
 
-			-- Convert back to PositionOffset so maximize()/spring() read the right value.
-			restorePos = newCenter - screenCenter
+			-- convert back to PositionOffset so maximize()/spring() read the right value
+			restorePos = newCenter - parentAbsCenter
 		end
 
 		drag = {
@@ -138,9 +138,9 @@ plug.init = function(window)
 	on("dragMove", Input.MouseMoved, function(m)
 		if not drag then return end
 
-		-- If we were maximized at dragStart, redirect the restore to our cursor-aware position
+		-- if we were maximized at dragStart, redirect the restore to our cursor-aware position
 		-- before asking maximize() to un-maximize. maximize() will read
-		-- lastKnownGoodPosition, animate size to lastKnownGoodSize, and clear both.
+		-- lastKnownGoodPosition, animate size to lastKnownGoodSize, and clear both
 		if window.lastKnownGoodPosition and drag.restorePos then
 			window.lastKnownGoodPosition = drag.restorePos
 			window:maximize()
