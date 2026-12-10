@@ -8,11 +8,12 @@ plug.init = function(window)
 
 	bplug.connections["tick"] = Hooks.Updated:Connect(function(dt)
 		Debug.try("Adapt:tick", function()
-			if window.lastKnownGoodSize ~= nil then return end
-
 			bplug.acc += dt
-			if bplug.acc < 0.25 then return end
+			if bplug.acc < bplug.settings.cycle_time then return end
 			bplug.acc = 0
+
+			if window.lastKnownGoodSize ~= nil then return end
+			if window.IS_RESIZING_FLAG ~= nil then return end
 	
 			local inst = window.instance
 			local parent = inst and inst.Parent
@@ -26,6 +27,7 @@ plug.init = function(window)
 	
 			local pPos, pSize = parent.AbsolutePosition, parent.AbsoluteSize
 			local aPos, aSize = dragInput.AbsolutePosition, dragInput.AbsoluteSize
+			local iSize = inst.AbsoluteSize
 
 			local workingAxis = math.min(aSize.X, aSize.Y)
 			inset = inset + Vector2.One*(workingAxis)
@@ -40,36 +42,45 @@ plug.init = function(window)
 			local br = p_br - inset - i_tl
 
 			--print(tl, br)
+
+			local pfix = Vector2.New(0, 0) -- position fix
+
+			--oversize-----------------------------
+			local over_size = Vector2.New(
+				math.max(0, iSize.X - pSize.X),
+				math.max(0, iSize.Y - pSize.Y)
+			)
+
+			local isOversized = over_size.Magnitude > 0.5
 	
-			local fix = Vector2.New(0, 0)
+			if isOversized then
+				window:spring(window.settings.springTypes.secondary, {
+					SizeOffset = inst.SizeOffset - over_size
+				})
+				window:spring(window.settings.springTypes.primary, {
+					PositionRelative = Vector2.New(0.5,0.5),
+					PositionOffset = Vector2.Zero
+				})
+				return --rember!!!!!!!
+			end
 			
+			--position-----------------------------
 			if tl.X > 0 then
-				fix += Vector2.New(tl.X, 0)
+				pfix += Vector2.New(tl.X, 0)
 			end
 			if br.X < 0 then
-				fix += Vector2.New(br.X, 0)
+				pfix += Vector2.New(br.X, 0)
 			end
 			if tl.Y > 0 then
-				fix += Vector2.New(0, tl.Y)
+				pfix += Vector2.New(0, tl.Y)
 			end
 			if br.Y < 0 then
-				fix += Vector2.New(0, br.Y)
+				pfix += Vector2.New(0, br.Y)
 			end
 	
-			if fix.Magnitude > 0.5 then
+			if pfix.Magnitude > 0.5 then
 				window:spring(window.settings.springTypes.secondary, {
-					PositionOffset = inst.PositionOffset + fix
-				})
-			end
-	
-			local over = Vector2.New(
-				math.max(0, aSize.X - pSize.X),
-				math.max(0, aSize.Y - pSize.Y)
-			)
-	
-			if over.Magnitude > 0.5 then
-				window:spring(window.settings.springTypes.secondary, {
-					SizeOffset = inst.SizeOffset - over
+					PositionOffset = inst.PositionOffset + pfix
 				})
 			end
 		end)

@@ -125,6 +125,7 @@ return {
 							VerticalAlignment = Enums.VerticalAlignment.Middle,
 							SizeRelative = Vector2.New(1, 1),
 							SizeOffset = Vector2.New(0, 0),
+							TextTrimming = Enums.TextTrimming.CharacterEllipsis,
 							IgnoreMouse = true,
 						},
 					},

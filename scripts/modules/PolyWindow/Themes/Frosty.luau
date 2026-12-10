@@ -89,7 +89,7 @@ return {
 					PositionRelative = Vector2.New(0, 0),
 					PivotPoint = Vector2.New(0, 0),
 					Color = C.Solid,
-					CornerRadius = cornerRadius,
+					--CornerRadius = cornerRadius,
 					Image = GradientImageAsset.New()
 					--ZIndex = -1,
 				},
@@ -188,6 +188,7 @@ return {
 							VerticalAlignment = Enums.VerticalAlignment.Middle,
 							SizeRelative = Vector2.New(1, 1),
 							SizeOffset = Vector2.New(0, 0),
+							TextTrimming = Enums.TextTrimming.CharacterEllipsis,
 							IgnoreMouse = true,
 						},
 					},

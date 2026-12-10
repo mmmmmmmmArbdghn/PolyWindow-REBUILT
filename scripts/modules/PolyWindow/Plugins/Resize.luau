@@ -15,14 +15,30 @@ plug.init = function(window)
 		end)
 	end
 
+	window:addEvent("resizeStart")
+	window:addEvent("resizeEnd")
+
 	local rz = nil
 	local posOffset_final = Vector2.Zero
+	local finalSize = Vector2.Zero
 	on("start", input.MouseDown, function()
+		local parent = window.instance.Parent
+		local pSize = parent and parent.AbsoluteSize or Vector2.New(math.huge,math.huge)
+		
+		local minSize:Vector2 = window.minSize
+		local maxSize:Vector2 = window.maxSize
+		if maxSize.Magnitude >= math.huge then
+			maxSize = pSize
+		end
+
 		rz = {
 			start = Input.MousePosition,
 			size = window.instance.SizeOffset,
 			pos = window.instance.PositionOffset,
 			pivot = window.instance.PivotPoint,
+			minSize = minSize,
+			maxSize = maxSize,
+			pSize = pSize,
 			wasMaximized = window.lastKnownGoodPosition
 							and window.lastKnownGoodSize -- original size too
 		}
@@ -34,17 +50,20 @@ plug.init = function(window)
 			rz.start = rz.start + container_size*rz.pivot - rz.wasMaximized*rz.pivot
 		end
 		window:focus()
+		window:fireEvent("resizeStart")
 	end)
 	on("move", Input.MouseMoved, function(m)
 		if not rz then return end
 
 		if window.lastKnownGoodPosition then window:maximize() end -- only once
 
+		window.IS_RESIZING_FLAG = true --supid hardcode flag because ADAPT JUST WOULDN"T SHUT UP
+
 		local delta = Input.MousePosition - rz.start
 		local newSize = rz.size + delta
-		local finalSize = Vector2.New(
-			math.min(math.max(newSize.X, window.minSize.X), window.maxSize.X),
-			math.min(math.max(newSize.Y, window.minSize.Y), window.maxSize.Y)
+		finalSize = Vector2.New(
+			math.min(math.max(newSize.X, rz.minSize.X), rz.maxSize.X),
+			math.min(math.max(newSize.Y, rz.minSize.Y), rz.maxSize.Y)
 		)
 		
 		-- DO NOT TOUCH
@@ -86,13 +105,30 @@ plug.init = function(window)
 		if not rz then return end
 		if key ~= Enums.KeyCode.MouseLeft then return end
 
-		rz = nil
+		window.IS_RESIZING_FLAG = nil
+
 		window:spring(window.settings.springTypes.primary, {
 			Scale = Vector2.One,
 		})
-		window:spring(window.settings.springTypes.secondary, {
-			PositionOffset = posOffset_final,
-		})
+
+		local pSize = rz.pSize - Vector2.One
+		local over_size = Vector2.New(
+			math.max(0, finalSize.X - pSize.X),
+			math.max(0, finalSize.Y - pSize.Y)
+		)
+
+		local isOversized = over_size.Magnitude > 0.5
+
+		if isOversized then
+			window:maximize()
+		else
+			window:spring(window.settings.springTypes.secondary, {
+				PositionOffset = posOffset_final,
+			})
+		end
+
+		rz = nil
+		window:fireEvent("resizeEnd")
 	end)
 
 	plug[window.id] = bplug

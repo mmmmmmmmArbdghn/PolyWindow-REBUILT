@@ -21,6 +21,9 @@ plug.init = function(window)
 		end)
 	end
 
+	window:addEvent("moveStart")
+	window:addEvent("moveEnd")
+
 	-- sets the header label text.
 	-- @param str string: the text to display
 	-- @return table: self
@@ -134,6 +137,7 @@ plug.init = function(window)
 			restorePos = restorePos,
 		}
 		window:focus()
+		window:fireEvent("moveStart")
 	end)
 	on("dragMove", Input.MouseMoved, function(m)
 		if not drag then return end
@@ -152,6 +156,8 @@ plug.init = function(window)
 			window.snapXToGrid(window.settings.grid.Y, delta.Y)
 		)
 		window:spring(window.settings.springTypes.primary, { PositionOffset = drag.pos + delta })
+
+		window:fireEvent("moveEnd")
 	end)
 	on("dragEnd", Input.KeyUp, function(key)
 		if key == Enums.KeyCode.MouseLeft then drag = nil end

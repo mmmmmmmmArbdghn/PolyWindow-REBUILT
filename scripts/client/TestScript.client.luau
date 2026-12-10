@@ -72,6 +72,7 @@ local function themeSelect()
     c.SizeRelative = Vector2.One
     c.SizeOffset = Vector2.Zero
     c.PivotPoint = Vector2.Zero
+    c.Name = "the engine creates like a billion gd nodes in this menu lmao"
 
     local layout = Instance.New("UIVLayout")::UIVLayout
     layout.PositionRelative = Vector2.Zero
@@ -87,7 +88,7 @@ local function themeSelect()
     local themes:Folder = window.settings.themes
     for i, theme:Script in pairs(themes:GetChildren()) do
         local sb = Instance.New("UIButton")::UIButton
-        sb.Text = ""
+        sb.Text = theme.Name
         sb.PositionRelative = Vector2.Zero
         sb.PositionOffset = Vector2.Zero
         sb.SizeRelative = Vector2.New(1,0)
@@ -102,7 +103,7 @@ local function themeSelect()
 
         --print("PREPARE FOR CRASH FOR WHATEVER REASON")
         --DO NOT TRY SETTING CONTENT TO c (IT WILL CRASH POLYTORIA)
-        local sbwin = PolyWindow:create(Instance.New("UIView"), Vector2.New(460, 320), theme.Name)
+        local sbwin = PolyWindow:create(Instance.New("UILabel"), Vector2.New(460, 320), theme.Name)
         sbwin:setParent(sb)
     end
 end
