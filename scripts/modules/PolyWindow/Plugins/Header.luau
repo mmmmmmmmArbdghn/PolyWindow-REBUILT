@@ -156,11 +156,12 @@ plug.init = function(window)
 			window.snapXToGrid(window.settings.grid.Y, delta.Y)
 		)
 		window:spring(window.settings.springTypes.primary, { PositionOffset = drag.pos + delta })
-
-		window:fireEvent("moveEnd")
 	end)
 	on("dragEnd", Input.KeyUp, function(key)
-		if key == Enums.KeyCode.MouseLeft then drag = nil end
+		if key ~= Enums.KeyCode.MouseLeft then return end
+
+		drag = nil
+		window:fireEvent("moveEnd")
 	end)
 
 	bplug:addButton("X", function() window:destroy() end, 40, true, 10000)

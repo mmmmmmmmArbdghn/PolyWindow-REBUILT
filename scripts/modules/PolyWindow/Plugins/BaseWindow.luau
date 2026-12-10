@@ -39,7 +39,7 @@ plug.init = function(window)
 		Color = withAlpha(base, window.settings.transparency.activeAlpha),
 		BorderColor = borderCol,
 	}, function()
-		window.minSize = Vector2.New(window.minSize.X, window:getContentOffset().Y)
+		window.minSize = Vector2.New(window.minSize and window.minSize.X or Vector2.Zero, window:getContentOffset().Y)
 		window:fireEvent("introCallback")
 	end)
 

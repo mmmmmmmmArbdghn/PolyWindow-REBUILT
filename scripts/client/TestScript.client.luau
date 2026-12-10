@@ -85,6 +85,26 @@ local function themeSelect()
 
     local window = PolyWindow:create(c, Vector2.New(600, 420), textinput.Text)
 
+    local function hide()
+        c.Visible = false
+    end
+    local function unhide()
+        c.Visible = true
+    end
+
+    --[[window:bindEvent("moveStart", function()
+        hide()
+    end)
+    window:bindEvent("moveEnd", function()
+        unhide()
+    end)
+    window:bindEvent("resizeStart", function()
+        hide()
+    end)
+    window:bindEvent("resizeEnd", function()
+        unhide()
+    end)]]
+
     local themes:Folder = window.settings.themes
     for i, theme:Script in pairs(themes:GetChildren()) do
         local sb = Instance.New("UIButton")::UIButton
