@@ -85,14 +85,14 @@ local function themeSelect()
 
     local window = PolyWindow:create(c, Vector2.New(600, 420), textinput.Text)
 
-    local function hide()
+    --[[local function hide()
         c.Visible = false
     end
     local function unhide()
         c.Visible = true
     end
 
-    --[[window:bindEvent("moveStart", function()
+    window:bindEvent("moveStart", function()
         hide()
     end)
     window:bindEvent("moveEnd", function()
